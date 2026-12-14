@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/portfolio.schema.json
+name: Folio Lite
+repo: kastratidev/folio-lite
+demo: https://kastratidev.github.io/folio-lite/
+description: Free one-page portfolio template (Next.js 16, Tailwind CSS v4) with project cards, contact section and dark mode. MIT licensed.
+tags: [nextjs, tailwind, template, minimal, dark]
