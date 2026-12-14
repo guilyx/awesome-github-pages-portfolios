@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome" /></a>
   <a href="https://guilyx.github.io/awesome-github-pages-portfolios/"><img src="https://img.shields.io/badge/gallery-live%20previews-7c5cff?logo=githubpages&logoColor=white" alt="Gallery with live previews" /></a>
-  <img src="https://img.shields.io/badge/portfolios-43-22d3ee" alt="43 portfolios" />
+  <img src="https://img.shields.io/badge/portfolios-45-22d3ee" alt="45 portfolios" />
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/actions/workflows/deploy.yml"><img src="https://github.com/guilyx/awesome-github-pages-portfolios/actions/workflows/deploy.yml/badge.svg" alt="Deploy status" /></a>
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/stargazers"><img src="https://img.shields.io/github/stars/guilyx/awesome-github-pages-portfolios" alt="Stars" /></a>
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/blob/master/LICENSE"><img src="https://img.shields.io/github/license/guilyx/awesome-github-pages-portfolios?color=2b9348" alt="License" /></a>
@@ -33,7 +33,7 @@
 
 ## Templates
 
-43 portfolios, sorted alphabetically. Want screenshots? See them in the [gallery](https://guilyx.github.io/awesome-github-pages-portfolios/).
+45 portfolios, sorted alphabetically. Want screenshots? See them in the [gallery](https://guilyx.github.io/awesome-github-pages-portfolios/).
 
 | Name | Repository | Live Demo |
 | --- | --- | --- |
@@ -53,6 +53,7 @@
 | Evanca | [evanca/quick-portfolio](https://github.com/evanca/quick-portfolio) | [yourawesomeusername.github.io](https://yourawesomeusername.github.io/) |
 | Facundo Allia Fernandez | [facundoallia/facundoallia.github.io](https://github.com/facundoallia/facundoallia.github.io) | [facundoallia.github.io](https://facundoallia.github.io/) |
 | Flight Log | [guilyx/v5](https://github.com/guilyx/v5/tree/feat/compassionate-lovelace-4zgyf1-p03-flight-log) | [v5-git-feat-compassionate-lovelace-4zgyf-8ba98a-hunter-a7fcabb9.vercel.app](https://v5-git-feat-compassionate-lovelace-4zgyf-8ba98a-hunter-a7fcabb9.vercel.app/) |
+| Folio Lite | [kastratidev/folio-lite](https://github.com/kastratidev/folio-lite) | [kastratidev.github.io/folio-lite](https://kastratidev.github.io/folio-lite/) |
 | Globe Itinerary | [guilyx/v5](https://github.com/guilyx/v5/tree/feat/compassionate-lovelace-4zgyf1-p09-globe-itinerary) | [v5-git-feat-compassionate-lovelace-4zgyf-617971-hunter-a7fcabb9.vercel.app](https://v5-git-feat-compassionate-lovelace-4zgyf-617971-hunter-a7fcabb9.vercel.app/) |
 | Hashir Shoaeb | [hashirshoaeb/home](https://github.com/hashirshoaeb/home) | [hashirshoaeb.com](https://hashirshoaeb.com/) |
 | J Rosser | [jrosseruk/jrosseruk.github.io](https://github.com/jrosseruk/jrosseruk.github.io) | [jrosseruk.github.io](https://jrosseruk.github.io/) |
@@ -72,6 +73,7 @@
 | Sara Gong | [saragong/hello](https://github.com/saragong/hello) | [saragong.github.io/hello](https://saragong.github.io/hello/) |
 | Sergio Fernández | [GeiserX/cv](https://github.com/GeiserX/cv) | [cv.geiser.cloud](https://cv.geiser.cloud/) |
 | Shengxiang Lin | [Shengxiang-Lin/Shengxiang-Lin.github.io](https://github.com/Shengxiang-Lin/Shengxiang-Lin.github.io) | [shengxiang-lin.github.io](https://Shengxiang-Lin.github.io) |
+| Shivam Mahajan | [smresponsibilities/smresponsibilities.github.io](https://github.com/smresponsibilities/smresponsibilities.github.io) | [shivammahajan.com](https://shivammahajan.com/) |
 | Starry Museum | [skyjjgw/starry-museum-portfolio](https://github.com/skyjjgw/starry-museum-portfolio) | [skyjjgw.github.io/starry-museum-portfolio](https://skyjjgw.github.io/starry-museum-portfolio/) |
 | The Desk | [guilyx/v5](https://github.com/guilyx/v5/tree/feat/compassionate-lovelace-4zgyf1-p06-the-desk) | [v5-git-feat-compassionate-lovelace-4zgyf-7e6e64-hunter-a7fcabb9.vercel.app](https://v5-git-feat-compassionate-lovelace-4zgyf-7e6e64-hunter-a7fcabb9.vercel.app/) |
 | The Film | [guilyx/v5](https://github.com/guilyx/v5/tree/feat/compassionate-lovelace-4zgyf1-p07-the-film) | [v5-git-feat-compassionate-lovelace-4zgyf-eb93d5-hunter-a7fcabb9.vercel.app](https://v5-git-feat-compassionate-lovelace-4zgyf-eb93d5-hunter-a7fcabb9.vercel.app/) |
