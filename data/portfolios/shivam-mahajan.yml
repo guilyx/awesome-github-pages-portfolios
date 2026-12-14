@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/portfolio.schema.json
+name: Shivam Mahajan
+repo: smresponsibilities/smresponsibilities.github.io
+demo: https://shivammahajan.com/
+description: Interactive developer portfolio inspired by nine generations of Pokédex devices.
+tags: [javascript, interactive, retro, portfolio]
