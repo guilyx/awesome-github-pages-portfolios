@@ -127,6 +127,30 @@ const showcase = [...portfolios]
   .sort((a, b) => Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || (b.stars ?? 0) - (a.stars ?? 0))
   .slice(0, 3);
 
+// Community contributors (ranked in fetch-metadata), linked to their own portfolio when listed.
+const portfolioByOwner = new Map();
+for (const p of [...portfolios].sort((a, b) => a.name.localeCompare(b.name))) {
+  const owner = p.repo.split('/')[0].toLowerCase();
+  if (!portfolioByOwner.has(owner)) portfolioByOwner.set(owner, { slug: p.slug, name: p.name });
+}
+const contributors = (metadata.contributors ?? []).map((c, index) => {
+  const login = encodeURIComponent(c.login);
+  const avatar = c.avatarUrl?.startsWith('https://avatars.githubusercontent.com/')
+    ? c.avatarUrl
+    : `https://avatars.githubusercontent.com/${login}`;
+  return {
+    login: c.login,
+    rank: index + 1,
+    pulls: c.pulls,
+    issues: c.issues,
+    avatar: `${avatar}${avatar.includes('?') ? '&' : '?'}s=128`,
+    profileUrl: `https://github.com/${login}`,
+    sinceLabel: formatMonth(c.firstAt.slice(0, 10)),
+    isNew: c.firstAt.slice(0, 10) >= newSince,
+    portfolio: portfolioByOwner.get(c.login.toLowerCase()) ?? null,
+  };
+});
+
 const hasOgImage = await exists(join(CACHE, 'og.png'));
 if (hasOgImage) await cp(join(CACHE, 'og.png'), join(DIST, 'og.png'));
 
@@ -138,6 +162,7 @@ const ctx = {
   articles: data.articles,
   filters,
   showcase,
+  contributors,
   hasMetadata,
   hasOgImage,
   newEntryUrl: newEntryUrl(),

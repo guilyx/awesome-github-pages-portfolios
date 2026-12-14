@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Fetches stars, language and description of every portfolio repository into
-// .cache/metadata.json, used by the gallery for sorting and filtering.
+// Fetches stars, language and description of every portfolio repository, and
+// the ranked list of community contributors, into .cache/metadata.json.
 // Uses GITHUB_TOKEN when available (CI). Never fails the build: if GitHub can't
 // be reached, the last known values are kept.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { ROOT, project } from './lib/project.mjs';
 import { loadDataOrExit } from './lib/data.mjs';
 import { mapLimit } from './lib/concurrency.mjs';
+import { rankContributors } from './lib/contributors.mjs';
 
 const FILE = join(ROOT, '.cache/metadata.json');
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
@@ -19,7 +20,7 @@ const headers = {
 };
 
 const data = await loadDataOrExit();
-const previous = await readFile(FILE, 'utf8').then(JSON.parse, () => ({ repos: {} }));
+const previous = await readFile(FILE, 'utf8').then(JSON.parse, () => ({ repos: {}, contributors: [] }));
 const repos = [...new Set([project.repo, ...data.portfolios.map((p) => p.repo)])];
 const next = {};
 let failed = 0;
@@ -48,7 +49,35 @@ await mapLimit(repos, 8, async (repo) => {
   }
 });
 
+/** Every page of a list endpoint (at most 1000 items). */
+async function fetchAll(path) {
+  const items = [];
+  for (let page = 1; page <= 10; page += 1) {
+    const res = await fetch(`${API}${path}&per_page=100&page=${page}`, { headers, signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`GitHub API answered HTTP ${res.status}`);
+    const batch = await res.json();
+    items.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return items;
+}
+
+let contributors = previous.contributors ?? [];
+try {
+  const [pulls, issues] = await Promise.all([
+    fetchAll(`/repos/${project.repo}/pulls?state=closed`),
+    fetchAll(`/repos/${project.repo}/issues?state=all`),
+  ]);
+  contributors = rankContributors({ pulls, issues, exclude: project.maintainers ?? [] });
+  console.log(`✔ ${contributors.length} community contributors`);
+} catch (error) {
+  console.warn(`⚠ contributors: ${error.message} (keeping previous values)`);
+}
+
 const sorted = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
 await mkdir(join(ROOT, '.cache'), { recursive: true });
-await writeFile(FILE, `${JSON.stringify({ fetchedAt: new Date().toISOString(), repos: sorted }, null, 2)}\n`);
+await writeFile(
+  FILE,
+  `${JSON.stringify({ fetchedAt: new Date().toISOString(), repos: sorted, contributors }, null, 2)}\n`,
+);
 console.log(`✔ Metadata for ${repos.length - failed}/${repos.length} repositories saved to .cache/metadata.json`);
