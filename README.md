@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome" /></a>
   <a href="https://guilyx.github.io/awesome-github-pages-portfolios/"><img src="https://img.shields.io/badge/gallery-live%20previews-7c5cff?logo=githubpages&logoColor=white" alt="Gallery with live previews" /></a>
-  <img src="https://img.shields.io/badge/portfolios-42-22d3ee" alt="42 portfolios" />
+  <img src="https://img.shields.io/badge/portfolios-43-22d3ee" alt="43 portfolios" />
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/actions/workflows/deploy.yml"><img src="https://github.com/guilyx/awesome-github-pages-portfolios/actions/workflows/deploy.yml/badge.svg" alt="Deploy status" /></a>
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/stargazers"><img src="https://img.shields.io/github/stars/guilyx/awesome-github-pages-portfolios" alt="Stars" /></a>
   <a href="https://github.com/guilyx/awesome-github-pages-portfolios/blob/master/LICENSE"><img src="https://img.shields.io/github/license/guilyx/awesome-github-pages-portfolios?color=2b9348" alt="License" /></a>
@@ -33,7 +33,7 @@
 
 ## Templates
 
-42 portfolios, sorted alphabetically. Want screenshots? See them in the [gallery](https://guilyx.github.io/awesome-github-pages-portfolios/).
+43 portfolios, sorted alphabetically. Want screenshots? See them in the [gallery](https://guilyx.github.io/awesome-github-pages-portfolios/).
 
 | Name | Repository | Live Demo |
 | --- | --- | --- |
@@ -41,6 +41,7 @@
 | Aboualnaser | [aboualnaser/aboualnaser.github.io](https://github.com/aboualnaser/aboualnaser.github.io) | [aboualnaser.github.io](https://aboualnaser.github.io/) |
 | Ashutosh Hathidara | [ashutosh1919/masterPortfolio](https://github.com/ashutosh1919/masterPortfolio) | [ashutoshhathidara.com](https://ashutoshhathidara.com/#/home) |
 | Behavior Tree | [guilyx/v5](https://github.com/guilyx/v5/tree/feat/compassionate-lovelace-4zgyf1-p04-behavior-tree) | [v5-git-feat-compassionate-lovelace-4zgyf-3236f5-hunter-a7fcabb9.vercel.app](https://v5-git-feat-compassionate-lovelace-4zgyf-3236f5-hunter-a7fcabb9.vercel.app/) |
+| Chill-Astro Software | [Chill-Astro/chill-astro.github.io](https://github.com/Chill-Astro/chill-astro.github.io) | [chill-astro.github.io](https://chill-astro.github.io/) |
 | Diyor Khakimov | [diyoriko/portfolio-template](https://github.com/diyoriko/portfolio-template) | [diyor.design](https://diyor.design) |
 | Erwin Lejeune (me) | [guilyx/guilyx.github.io](https://github.com/guilyx/guilyx.github.io) | [guilyx.github.io](https://guilyx.github.io) |
 | Erwin Portfolio v1 | [guilyx/v1](https://github.com/guilyx/v1) | [v1.elejeune.me](https://v1.elejeune.me) |
