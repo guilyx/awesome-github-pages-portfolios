@@ -1,13 +1,14 @@
 # Thanks contributors when their pull request is merged.
 #
-# pull_request_target is needed so the token can comment on pull requests
-# from forks. It is safe here: no code from the pull request is checked out or
-# run, only this repository's own config file is read.
+# Runs on the push to master that a merge creates, then looks up the pull
+# request behind that commit. (GitHub restricts pull_request_target on public
+# repositories, and plain pull_request can't comment on pull requests from
+# forks.) No code from the pull request is checked out or run.
 name: Thank contributors
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [master]
 
 permissions:
   contents: read
@@ -15,7 +16,6 @@ permissions:
 jobs:
   thanks:
     name: Thank the author
-    if: github.event.pull_request.merged && github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -28,18 +28,38 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Comment on the pull request
+      - name: Comment on the merged pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          NUMBER: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.sha }}
         run: |
-          if jq -e --arg login "$AUTHOR" '(.maintainers // []) | map(ascii_downcase) | index($login | ascii_downcase)' awesome.config.json > /dev/null; then
-            echo "Pull request by a maintainer, no thank-you needed."
+          pr=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls" \
+            --jq '[.[] | select(.merged_at != null)][0] | select(. != null) | [.number, .user.login, .user.type] | @tsv')
+          if [ -z "$pr" ]; then
+            echo "No merged pull request behind ${SHA}."
             exit 0
           fi
-          site=$(jq -r '.siteUrl' awesome.config.json)
-          body="🎉 Thanks for contributing, @${AUTHOR}! Your pull request is merged, and you'll show up on the [contributors ladder](${site}#contributors) after the next deploy, usually within a few minutes.
+          IFS=$'\t' read -r number author type <<< "$pr"
 
-          If this list helps you, a ⭐ on the repo helps others find it. Thank you!"
-          gh api "repos/${GITHUB_REPOSITORY}/issues/${NUMBER}/comments" -f body="$body" --silent
+          if [ "$type" = "Bot" ]; then
+            echo "Pull request #${number} is by a bot, no thank-you needed."
+            exit 0
+          fi
+          if jq -e --arg login "$author" '(.maintainers // []) | map(ascii_downcase) | index($login | ascii_downcase)' awesome.config.json > /dev/null; then
+            echo "Pull request #${number} is by a maintainer, no thank-you needed."
+            exit 0
+          fi
+
+          marker='<!-- thank-contributors -->'
+          if gh api "repos/${GITHUB_REPOSITORY}/issues/${number}/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then
+            echo "Pull request #${number} was already thanked."
+            exit 0
+          fi
+
+          site=$(jq -r '.siteUrl' awesome.config.json)
+          body="🎉 Thanks for contributing, @${author}! Your pull request is merged, and you'll show up on the [contributors ladder](${site}#contributors) after the next deploy, usually within a few minutes.
+
+          If this list helps you, a ⭐ on the repo helps others find it. Thank you!
+          ${marker}"
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${number}/comments" -f body="$body" --silent
+          echo "Thanked @${author} on #${number}."
