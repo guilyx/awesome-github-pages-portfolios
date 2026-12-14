@@ -24,7 +24,7 @@ flowchart LR
 | --- | --- | --- |
 | [`validate.yml`](../.github/workflows/validate.yml) | Every pull request | Unit tests; validates every data file (schema, file names, duplicates); for the files the PR changes, checks that the site responds and the repository exists; rejects hand edits of `README.md`; builds the site. Problems are reported as annotations on the exact line. |
 | [`deploy.yml`](../.github/workflows/deploy.yml) | Push to `master`, Mondays, manual | Regenerates `README.md` and commits it as `github-actions[bot]`. Fetches GitHub stars and languages, takes screenshots of new, changed or week-old sites (cached between runs), builds the gallery and deploys it to Pages. |
-| [`thanks.yml`](../.github/workflows/thanks.yml) | A pull request is merged | Comments to thank the author, points them to the contributors ladder and invites a ⭐. Skips maintainers (`awesome.config.json`) and bots. Never runs code from the pull request. |
+| [`thanks.yml`](../.github/workflows/thanks.yml) | Push to `master` (every merge) | Finds the pull request behind the merge and comments to thank its author, point them to the contributors ladder and invite a ⭐. Skips maintainers (`awesome.config.json`), bots and pull requests it already thanked. Never runs code from the pull request. |
 | [`links.yml`](../.github/workflows/links.yml) | Mondays, manual | Checks every link in `README.md` with lychee. Opens or updates one "Dead links report" issue, and closes it when everything works again. |
 
 Commits pushed by `github-actions[bot]` with the default `GITHUB_TOKEN` do not trigger workflows, so the README commit never causes a loop.
