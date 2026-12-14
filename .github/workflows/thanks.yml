@@ -1,0 +1,45 @@
+# Thanks contributors when their pull request is merged.
+#
+# pull_request_target is needed so the token can comment on pull requests
+# from forks. It is safe here: no code from the pull request is checked out or
+# run, only this repository's own config file is read.
+name: Thank contributors
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  thanks:
+    name: Thank the author
+    if: github.event.pull_request.merged && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: awesome.config.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if jq -e --arg login "$AUTHOR" '(.maintainers // []) | map(ascii_downcase) | index($login | ascii_downcase)' awesome.config.json > /dev/null; then
+            echo "Pull request by a maintainer, no thank-you needed."
+            exit 0
+          fi
+          site=$(jq -r '.siteUrl' awesome.config.json)
+          body="🎉 Thanks for contributing, @${AUTHOR}! Your pull request is merged, and you'll show up on the [contributors ladder](${site}#contributors) after the next deploy, usually within a few minutes.
+
+          If this list helps you, a ⭐ on the repo helps others find it. Thank you!"
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${NUMBER}/comments" -f body="$body" --silent
