@@ -64,6 +64,10 @@ jobs:
     name: Build site
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read # contributors ladder
+      pull-requests: read # contributors ladder
     steps:
       - uses: actions/checkout@v7
         with:

@@ -49,6 +49,53 @@ function linkCard(item) {
           </li>`;
 }
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const contributionLabel = (c) =>
+  [c.pulls && plural(c.pulls, 'merged PR'), c.issues && plural(c.issues, 'issue')].filter(Boolean).join(' · ');
+
+function podiumCard(c) {
+  return html`
+            <li class="podium-card rank-${c.rank}">
+              <span class="rank-badge"><span class="sr-only">Rank </span>${c.rank}</span>
+              <img class="avatar" src="${c.avatar}" alt="" width="88" height="88" loading="lazy" decoding="async">
+              <a class="who" href="${c.profileUrl}" ${ext}>@${c.login}</a>
+              <p class="contrib-meta">${contributionLabel(c)}</p>
+              <p class="contrib-since">Contributing since ${c.sinceLabel}</p>
+              ${c.portfolio && html`<a class="contrib-link" href="#${c.portfolio.slug}">See their portfolio ↓</a>`}
+            </li>`;
+}
+
+function ladderItem(c) {
+  return html`
+            <li class="ladder-item">
+              <span class="ladder-rank"><span class="sr-only">Rank </span>${c.rank}</span>
+              <img class="avatar" src="${c.avatar}" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="ladder-who">
+                <span class="ladder-name"><a href="${c.profileUrl}" ${ext}>@${c.login}</a>${c.isNew && html`<span class="pill pill-new">New</span>`}</span>
+                <span class="muted">${contributionLabel(c)}${c.portfolio && html` · <a href="#${c.portfolio.slug}">portfolio</a>`}</span>
+              </span>
+            </li>`;
+}
+
+function contributorsSection(ctx) {
+  const { contributors, project } = ctx;
+  if (!contributors.length) return '';
+  return html`
+    <section id="contributors" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Thank you, contributors</h2>
+          <p class="muted">${contributors.length} ${contributors.length === 1 ? 'person' : 'people'} helped grow this list. Ranked by merged pull requests, then issues, then who came first.</p>
+        </div>
+        <ol class="podium">${contributors.slice(0, 3).map(podiumCard)}
+        </ol>
+        ${contributors.length > 3 && html`<ol class="ladder" start="4">${contributors.slice(3).map(ladderItem)}
+        </ol>`}
+        <p class="contrib-cta muted">Want to see your name here? <a href="#add">Add a portfolio</a> or <a href="${project.repoUrl}/issues/new/choose" ${ext}>report a problem</a>.</p>
+      </div>
+    </section>`;
+}
+
 export function renderIndex(ctx) {
   const { portfolios, tools, articles, filters, stats, project } = ctx;
   const showcase = ctx.showcase;
@@ -135,6 +182,8 @@ export function renderIndex(ctx) {
         </div>
       </div>
     </section>
+
+${contributorsSection(ctx)}
 
     <section id="add" class="section">
       <div class="container">

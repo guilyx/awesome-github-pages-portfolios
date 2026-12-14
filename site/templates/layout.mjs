@@ -19,6 +19,7 @@ export function layout(ctx, { title, description, path, body, page }) {
     ['guide', `${base}guide/`, 'Tutorial'],
     ['submit', `${base}guide/#submit`, 'Add yours'],
   ];
+  if (ctx.contributors?.length) nav.splice(2, 0, ['contributors', `${base}#contributors`, 'Contributors']);
 
   return html`<!doctype html>
 <html lang="en">

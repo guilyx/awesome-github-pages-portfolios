@@ -55,6 +55,7 @@ Commits pushed by `github-actions[bot]` with the default `GITHUB_TOKEN` do not t
 - **Review a new entry:** the checks are green, the site loads, it is a real portfolio hosted on GitHub Pages. Merge. Nothing else to do.
 - **Change the README's wording:** edit `templates/README.md`, then run `npm run readme` (or let CI do it after merge).
 - **Change the title, tagline or site URL:** edit `awesome.config.json`.
+- **Contributors ladder:** the gallery thanks everyone with a merged pull request or an opened issue, ranked by merged PRs, then issues, then who came first. It refreshes on every deploy. People listed under `maintainers` in `awesome.config.json`, and bots, are left out.
 - **Retake every screenshot:** *Actions → Deploy → Run workflow* and tick *Retake every screenshot*.
 - **Remove a dead entry:** delete its file in `data/portfolios/`. The weekly dead links report tells you which ones are broken.
 - **Rename the default branch:** update `branch` in `awesome.config.json` and `on.push.branches` in `deploy.yml`.
