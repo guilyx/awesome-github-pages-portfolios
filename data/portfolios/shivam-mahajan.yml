@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/portfolio.schema.json
+name: Shivam Mahajan
+repo: smresponsibilities/smresponsibilities.github.io
+demo: https://shivammahajan.com/
+description: Pokedex-inspired developer portfolio with a public roster and a daily coding journal.
+tags: [astro, portfolio, dark]
