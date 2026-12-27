@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/portfolio.schema.json
+name: Portfolio Template
+repo: rizukidesz/portfolio-template
+demo: https://rizukidesz.github.io/portfolio-template/
+description: One-page developer portfolio template, pure HTML/CSS/JS with project filter, dark mode and print styles. MIT licensed.
+tags: [html, template, minimal, dark]
