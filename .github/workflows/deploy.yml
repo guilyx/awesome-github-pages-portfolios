@@ -112,6 +112,12 @@ jobs:
             npm run previews
           fi
 
+      - name: Render contributor cards
+        continue-on-error: true # a failure here only means no card pages this time
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run cards
+
       - name: Build site
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -135,3 +141,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  thanks:
+    name: Thank new contributors
+    needs: deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Comment on merged pull requests with the author's card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run thank

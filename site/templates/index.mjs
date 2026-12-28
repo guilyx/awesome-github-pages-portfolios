@@ -3,6 +3,8 @@ import { icons } from './icons.mjs';
 import { layout } from './layout.mjs';
 import { yamlSnippet } from './snippet.mjs';
 import { formatCount } from '../../scripts/lib/format.mjs';
+import { contributionLabel } from '../../scripts/lib/contributors.mjs';
+import { cardFinder } from './contributor.mjs';
 
 const ext = raw('target="_blank" rel="noopener"');
 
@@ -49,9 +51,6 @@ function linkCard(item) {
           </li>`;
 }
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const contributionLabel = (c) =>
-  [c.pulls && plural(c.pulls, 'merged PR'), c.issues && plural(c.issues, 'issue')].filter(Boolean).join(' · ');
 
 function podiumCard(c) {
   return html`
@@ -60,8 +59,11 @@ function podiumCard(c) {
               <img class="avatar" src="${c.avatar}" alt="" width="88" height="88" loading="lazy" decoding="async">
               <a class="who" href="${c.profileUrl}" ${ext}>@${c.login}</a>
               <p class="contrib-meta">${contributionLabel(c)}</p>
-              <p class="contrib-since">Contributing since ${c.sinceLabel}</p>
-              ${c.portfolio && html`<a class="contrib-link" href="#${c.portfolio.slug}">See their portfolio ↓</a>`}
+              <p class="contrib-since">${c.numberLabel} · since ${c.sinceLabel}</p>
+              <p class="contrib-links">
+                ${c.cardPage && html`<a class="contrib-link" href="${c.cardPage}">View card →</a>`}
+                ${c.portfolio && html`<a class="contrib-link" href="#${c.portfolio.slug}">Portfolio ↓</a>`}
+              </p>
             </li>`;
 }
 
@@ -72,7 +74,7 @@ function ladderItem(c) {
               <img class="avatar" src="${c.avatar}" alt="" width="40" height="40" loading="lazy" decoding="async">
               <span class="ladder-who">
                 <span class="ladder-name"><a href="${c.profileUrl}" ${ext}>@${c.login}</a>${c.isNew && html`<span class="pill pill-new">New</span>`}</span>
-                <span class="muted">${contributionLabel(c)}${c.portfolio && html` · <a href="#${c.portfolio.slug}">portfolio</a>`}</span>
+                <span class="muted">${contributionLabel(c)}${c.cardPage && html` · <a href="${c.cardPage}">card</a>`}${c.portfolio && html` · <a href="#${c.portfolio.slug}">portfolio</a>`}</span>
               </span>
             </li>`;
 }
@@ -91,7 +93,13 @@ function contributorsSection(ctx) {
         </ol>
         ${contributors.length > 3 && html`<ol class="ladder" start="4">${contributors.slice(3).map(ladderItem)}
         </ol>`}
-        <p class="contrib-cta muted">Want to see your name here? <a href="#add">Add a portfolio</a> or <a href="${project.repoUrl}/issues/new/choose" ${ext}>report a problem</a>.</p>
+        <div class="card-strip">
+          <div>
+            <h3>Every contributor gets a numbered card</h3>
+            <p class="muted">Share it on X or LinkedIn, or save the image. Want to see your name here? <a href="#add">Add a portfolio</a> or <a href="${project.repoUrl}/issues/new/choose" ${ext}>report a problem</a>.</p>
+          </div>
+          ${contributors.some((c) => c.cardPage) && cardFinder('')}
+        </div>
       </div>
     </section>`;
 }

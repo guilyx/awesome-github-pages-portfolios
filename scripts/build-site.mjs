@@ -16,6 +16,8 @@ import { languageColor } from '../site/templates/languages.mjs';
 import { renderIndex } from '../site/templates/index.mjs';
 import { renderGuide } from '../site/templates/guide.mjs';
 import { renderNotFound } from '../site/templates/not-found.mjs';
+import { renderContributorPage } from '../site/templates/contributor.mjs';
+import { avatarUrl, describeContributors } from './lib/contributors.mjs';
 
 const DIST = join(ROOT, 'dist');
 const CACHE = join(ROOT, '.cache');
@@ -127,29 +129,26 @@ const showcase = [...portfolios]
   .sort((a, b) => Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || (b.stars ?? 0) - (a.stars ?? 0))
   .slice(0, 3);
 
-// Community contributors (ranked in fetch-metadata), linked to their own portfolio when listed.
-const portfolioByOwner = new Map();
-for (const p of [...portfolios].sort((a, b) => a.name.localeCompare(b.name))) {
-  const owner = p.repo.split('/')[0].toLowerCase();
-  if (!portfolioByOwner.has(owner)) portfolioByOwner.set(owner, { slug: p.slug, name: p.name });
+// Community contributors (ranked in fetch-metadata) and their cards (render-cards).
+// Authors of open pull requests get a card page too, but are not on the ladder.
+const people = [];
+for (const person of describeContributors({
+  contributors: metadata.contributors ?? [],
+  pending: metadata.pending ?? [],
+  portfolios,
+  newSince,
+  formatMonth,
+})) {
+  const source = join(CACHE, 'cards', `${person.slug}.png`);
+  let card = null;
+  if (await exists(source)) {
+    await mkdir(join(DIST, 'cards'), { recursive: true });
+    await cp(source, join(DIST, 'cards', `${person.slug}.png`));
+    card = `cards/${person.slug}.png?v=${hash(await readFile(source))}`;
+  }
+  people.push({ ...person, avatar: avatarUrl(person, 128), card, cardPage: card && `c/${person.slug}/` });
 }
-const contributors = (metadata.contributors ?? []).map((c, index) => {
-  const login = encodeURIComponent(c.login);
-  const avatar = c.avatarUrl?.startsWith('https://avatars.githubusercontent.com/')
-    ? c.avatarUrl
-    : `https://avatars.githubusercontent.com/${login}`;
-  return {
-    login: c.login,
-    rank: index + 1,
-    pulls: c.pulls,
-    issues: c.issues,
-    avatar: `${avatar}${avatar.includes('?') ? '&' : '?'}s=128`,
-    profileUrl: `https://github.com/${login}`,
-    sinceLabel: formatMonth(c.firstAt.slice(0, 10)),
-    isNew: c.firstAt.slice(0, 10) >= newSince,
-    portfolio: portfolioByOwner.get(c.login.toLowerCase()) ?? null,
-  };
-});
+const contributors = people.filter((person) => !person.pending);
 
 const hasOgImage = await exists(join(CACHE, 'og.png'));
 if (hasOgImage) await cp(join(CACHE, 'og.png'), join(DIST, 'og.png'));
@@ -179,6 +178,21 @@ await writeFile(join(DIST, 'index.html'), String(renderIndex({ ...ctx, base: '' 
 await writeFile(join(DIST, 'guide/index.html'), String(renderGuide({ ...ctx, base: '../' })));
 // 404.html is served for any missing path, so it needs absolute URLs.
 await writeFile(join(DIST, '404.html'), String(renderNotFound({ ...ctx, base: basePath })));
+
+// A shareable page per contributor card, and the list the "Find your card" box searches.
+const withCards = people.filter((person) => person.card);
+for (const person of withCards) {
+  await mkdir(join(DIST, 'c', person.slug), { recursive: true });
+  await writeFile(join(DIST, 'c', person.slug, 'index.html'), String(renderContributorPage({ ...ctx, base: '../../' }, person)));
+}
+await writeFile(
+  join(DIST, 'contributors.json'),
+  `${JSON.stringify(
+    withCards.map(({ login, slug, number, rank, pending }) => ({ login, slug, number, rank, pending })),
+    null,
+    2,
+  )}\n`,
+);
 
 // Machine-readable feed of the list.
 const absolute = (path) => new URL(path, project.siteUrl).href;
@@ -217,6 +231,10 @@ await writeFile(
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${absolute('./')}</loc><lastmod>${today()}</lastmod></url>
   <url><loc>${absolute('guide/')}</loc><lastmod>${today()}</lastmod></url>
+${withCards
+  .filter((person) => !person.pending)
+  .map((person) => `  <url><loc>${absolute(person.cardPage)}</loc></url>`)
+  .join('\n')}
 </urlset>
 `,
 );
@@ -225,5 +243,5 @@ await writeFile(join(DIST, '.nojekyll'), '');
 
 const withPreview = portfolios.filter((p) => p.preview).length;
 console.log(
-  `✔ Built dist/ with ${portfolios.length} portfolios (${withPreview} screenshots, ${hasMetadata ? 'with' : 'without'} GitHub metadata).`,
+  `✔ Built dist/ with ${portfolios.length} portfolios (${withPreview} screenshots, ${hasMetadata ? 'with' : 'without'} GitHub metadata) and ${withCards.length} contributor cards.`,
 );

@@ -27,7 +27,13 @@ function setupCopyButtons() {
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
         button.dataset.copied = '';
-        setTimeout(() => delete button.dataset.copied, 1500);
+        const label = button.dataset.copiedText && button.querySelector('span');
+        const original = label?.textContent;
+        if (label) label.textContent = button.dataset.copiedText;
+        setTimeout(() => {
+          delete button.dataset.copied;
+          if (label) label.textContent = original;
+        }, 1500);
       } catch {
         // Clipboard access denied: nothing useful to do.
       }
@@ -116,6 +122,32 @@ function setupGallery() {
   if (search.value || filter || sort.value !== 'added') apply({ updateUrl: false });
 }
 
+// "Find your card": look the GitHub username up in contributors.json and open its card page.
+function setupCardFinders() {
+  for (const form of $$('[data-card-finder]')) {
+    const message = $('[data-finder-message]', form);
+    let list;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const login = form.elements.login.value.trim().replace(/^@/, '').toLowerCase();
+      if (!login) return;
+      try {
+        list ??= await fetch(`${form.dataset.base}contributors.json`).then((res) => res.json());
+      } catch {
+        message.textContent = 'Could not load the list of cards. Please try again.';
+        return;
+      }
+      const person = list.find((p) => p.slug === login);
+      if (person) {
+        location.href = `${form.dataset.base}c/${person.slug}/`;
+      } else {
+        message.textContent = `No card for @${login} yet. Cards appear a few minutes after a first pull request or issue, so add your portfolio and you'll get one!`;
+      }
+    });
+  }
+}
+
 setupTheme();
 setupCopyButtons();
 setupGallery();
+setupCardFinders();

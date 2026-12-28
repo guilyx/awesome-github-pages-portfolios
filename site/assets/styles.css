@@ -683,6 +683,81 @@ kbd {
 .pill.pill-new { flex: none; padding: 1px 7px; background: var(--accent-soft); color: var(--accent); font-size: 0.6875rem; }
 .contrib-cta { margin: 20px 0 0; font-size: 0.875rem; }
 
+/* ---------- Contributor cards ---------- */
+
+.contrib-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 4px 0 0; }
+.ladder-who .muted a { color: inherit; }
+
+.card-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 24px;
+  padding: 22px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(60% 120% at 0% 0%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%),
+    var(--surface);
+}
+.card-strip h3 { font-size: 1.125rem; font-weight: 700; }
+.card-strip p { margin: 6px 0 0; font-size: 0.875rem; }
+
+.card-finder { display: grid; gap: 8px; }
+.card-finder label { font-size: 0.875rem; font-weight: 650; }
+.card-finder-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.card-finder-row:focus-within { box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 60%, transparent); }
+.card-finder-at { color: var(--muted); font-weight: 650; }
+.card-finder input { flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+.card-finder-message { margin: 0; min-height: 1.2em; font-size: 0.8125rem; }
+
+.card-hero .container { padding: 64px 0 32px; }
+.card-hero h1 { max-width: none; font-size: clamp(2.1rem, 3.4vw + 1rem, 3.5rem); }
+.card-page { display: grid; gap: 28px; }
+.share-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 40px 80px -40px var(--shadow);
+}
+.share-card img { width: 100%; height: auto; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.card-details { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
+.card-details h2 { margin-bottom: 12px; font-size: 1.25rem; font-weight: 750; }
+.contribution-list { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.contribution-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+.contribution-list a { text-decoration: none; }
+.contribution-list a:hover { color: var(--accent); }
+.contribution-list li > .muted { flex: none; font-size: 0.8125rem; }
+.glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.glance div { padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.glance dt { color: var(--muted); font-size: 0.75rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; }
+.glance dd { margin: 2px 0 0; font-weight: 650; }
+.glance a { color: var(--accent); text-decoration: none; }
+.glance-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 0.875rem; }
+.glance-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; }
+.card-cta { margin-top: 12px; }
+.card-cta h2 { font-size: clamp(1.5rem, 1vw + 1.2rem, 2rem); font-weight: 780; letter-spacing: -0.03em; }
+
 /* ---------- Contribute band ---------- */
 
 .cta-band {
@@ -904,6 +979,7 @@ details p { margin: 0; padding: 14px 18px 16px; }
   .hero-visual { max-width: 560px; width: 100%; margin-inline: auto; }
   .cta-band { grid-template-columns: 1fr; }
   .podium { grid-template-columns: 1fr; }
+  .card-strip, .card-details { grid-template-columns: 1fr; }
   .podium-card.rank-1, .podium-card.rank-2, .podium-card.rank-3 { order: 0; padding: 22px 16px 18px; }
   .podium-card .avatar, .podium-card.rank-1 .avatar { width: 72px; height: 72px; }
   .guide { grid-template-columns: 1fr; gap: 0; }

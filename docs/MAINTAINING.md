@@ -23,8 +23,7 @@ flowchart LR
 | Workflow | When | What it does |
 | --- | --- | --- |
 | [`validate.yml`](../.github/workflows/validate.yml) | Every pull request | Unit tests; validates every data file (schema, file names, duplicates); for the files the PR changes, checks that the site responds and the repository exists; rejects hand edits of `README.md`; builds the site. Problems are reported as annotations on the exact line. |
-| [`deploy.yml`](../.github/workflows/deploy.yml) | Push to `master`, Mondays, manual | Regenerates `README.md` and commits it as `github-actions[bot]`. Fetches GitHub stars and languages, takes screenshots of new, changed or week-old sites (cached between runs), builds the gallery and deploys it to Pages. |
-| [`thanks.yml`](../.github/workflows/thanks.yml) | Push to `master` (every merge) | Finds the pull request behind the merge and comments to thank its author, point them to the contributors ladder and invite a ⭐. Skips maintainers (`awesome.config.json`), bots and pull requests it already thanked. Never runs code from the pull request. |
+| [`deploy.yml`](../.github/workflows/deploy.yml) | Push to `master`, Mondays, manual | Regenerates `README.md` and commits it as `github-actions[bot]`. Fetches GitHub stars, languages and contributors, takes screenshots of new, changed or week-old sites and renders contributor cards (both cached between runs), builds the gallery and deploys it to Pages. Then the **thank-you job** comments on pull requests merged in the last 6 hours with the author's card and share links, skipping maintainers, bots and pull requests already thanked. |
 | [`links.yml`](../.github/workflows/links.yml) | Mondays, manual | Checks every link in `README.md` with lychee. Opens or updates one "Dead links report" issue, and closes it when everything works again. |
 
 Commits pushed by `github-actions[bot]` with the default `GITHUB_TOKEN` do not trigger workflows, so the README commit never causes a loop.
@@ -57,6 +56,7 @@ Commits pushed by `github-actions[bot]` with the default `GITHUB_TOKEN` do not t
 - **Change the README's wording:** edit `templates/README.md`, then run `npm run readme` (or let CI do it after merge).
 - **Change the title, tagline or site URL:** edit `awesome.config.json`.
 - **Contributors ladder:** the gallery thanks everyone with a merged pull request or an opened issue, ranked by merged PRs, then issues, then who came first. It refreshes on every deploy. People listed under `maintainers` in `awesome.config.json`, and bots, are left out.
+- **Contributor cards:** every contributor gets a numbered 1200×630 card (`/cards/<login>.png`) and a share page (`/c/<login>/`) whose link preview is the card. Numbers follow the order of first contributions and never change. Authors of open pull requests get theirs early, so you can show it when you approve. The X share button ends with "via @`xHandle`" from `awesome.config.json`. Preview locally with `npm run metadata && npm run cards && npm run dev`, and the thank-you comment with `npm run thank -- --dry-run --pr <number>`.
 - **Retake every screenshot:** *Actions → Deploy → Run workflow* and tick *Retake every screenshot*.
 - **Remove a dead entry:** delete its file in `data/portfolios/`. The weekly dead links report tells you which ones are broken.
 - **Rename the default branch:** update `branch` in `awesome.config.json` and `on.push.branches` in `deploy.yml`.
