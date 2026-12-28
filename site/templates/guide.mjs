@@ -147,6 +147,7 @@ git push -u origin add-jane-doe</code></pre>
           <li><b>Automatic checks</b> run on your pull request: format, duplicates, the site is online, the repository exists. Any problem is shown next to the exact line in the <b>Files changed</b> tab.</li>
           <li><b>A maintainer reviews</b> and merges. Please keep to one portfolio per pull request.</li>
           <li><b>Automation takes over:</b> the README is regenerated, a screenshot of your site is taken and the gallery is redeployed, usually within five minutes.</li>
+          <li><b>You get a contributor card:</b> a numbered card with your avatar, posted on your pull request, with one-click sharing to X and LinkedIn.</li>
         </ol>
 
         <h2 id="faq">FAQ</h2>

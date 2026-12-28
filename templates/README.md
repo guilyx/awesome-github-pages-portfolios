@@ -45,7 +45,7 @@ Contributions are always welcome! You only need to add **one small YAML file** �
 
 1. **[Create your entry file]({{new_entry_url}})** in `data/portfolios/` (GitHub forks the repo for you).
 2. Fill in `name`, `repo` and `demo`, then open a pull request. CI checks your entry automatically.
-3. Once merged, the list and the [gallery]({{site_url}}) are rebuilt and your site shows up with a screenshot. 🎉
+3. Once merged, the list and the [gallery]({{site_url}}) are rebuilt, your site shows up with a screenshot, and you get a numbered contributor card to share. 🎉
 
 Step-by-step tutorial: [CONTRIBUTING.md](CONTRIBUTING.md). Please also read the [Code of Conduct](CODE_OF_CONDUCT.md).
 

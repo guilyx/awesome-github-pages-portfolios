@@ -72,6 +72,7 @@ The format is defined by a [JSON schema](schema/portfolio.schema.json). Editors 
 1. **Automatic checks** run: file name, format, duplicates, the site responds, the repository exists. If something is wrong, the message appears **next to the exact line** in the *Files changed* tab, and in the summary of the *Checks* tab. Push a fix to the same branch and the checks run again.
 2. **A maintainer reviews** and merges.
 3. **Automation takes over:** `README.md` is regenerated and committed, a screenshot of your site is taken, and the gallery is redeployed. This usually takes about five minutes.
+4. **You get a contributor card:** a numbered card with your avatar and a page to share it on X or LinkedIn. The bot posts it on your pull request, and you can find it any time in the gallery's contributors section.
 
 ## Guidelines
 

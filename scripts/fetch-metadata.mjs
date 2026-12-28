@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { ROOT, project } from './lib/project.mjs';
 import { loadDataOrExit } from './lib/data.mjs';
 import { mapLimit } from './lib/concurrency.mjs';
-import { rankContributors } from './lib/contributors.mjs';
+import { pendingContributors, rankContributors } from './lib/contributors.mjs';
 
 const FILE = join(ROOT, '.cache/metadata.json');
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
@@ -20,7 +20,7 @@ const headers = {
 };
 
 const data = await loadDataOrExit();
-const previous = await readFile(FILE, 'utf8').then(JSON.parse, () => ({ repos: {}, contributors: [] }));
+const previous = await readFile(FILE, 'utf8').then(JSON.parse, () => ({ repos: {}, contributors: [], pending: [] }));
 const repos = [...new Set([project.repo, ...data.portfolios.map((p) => p.repo)])];
 const next = {};
 let failed = 0;
@@ -63,13 +63,17 @@ async function fetchAll(path) {
 }
 
 let contributors = previous.contributors ?? [];
+let pending = previous.pending ?? [];
 try {
-  const [pulls, issues] = await Promise.all([
+  const [pulls, issues, openPulls] = await Promise.all([
     fetchAll(`/repos/${project.repo}/pulls?state=closed`),
     fetchAll(`/repos/${project.repo}/issues?state=all`),
+    fetchAll(`/repos/${project.repo}/pulls?state=open`),
   ]);
-  contributors = rankContributors({ pulls, issues, exclude: project.maintainers ?? [] });
-  console.log(`✔ ${contributors.length} community contributors`);
+  const exclude = project.maintainers ?? [];
+  contributors = rankContributors({ pulls, issues, exclude });
+  pending = pendingContributors({ openPulls, contributors, exclude });
+  console.log(`✔ ${contributors.length} community contributors, ${pending.length} with a first pull request open`);
 } catch (error) {
   console.warn(`⚠ contributors: ${error.message} (keeping previous values)`);
 }
@@ -78,6 +82,6 @@ const sorted = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.loca
 await mkdir(join(ROOT, '.cache'), { recursive: true });
 await writeFile(
   FILE,
-  `${JSON.stringify({ fetchedAt: new Date().toISOString(), repos: sorted, contributors }, null, 2)}\n`,
+  `${JSON.stringify({ fetchedAt: new Date().toISOString(), repos: sorted, contributors, pending }, null, 2)}\n`,
 );
 console.log(`✔ Metadata for ${repos.length - failed}/${repos.length} repositories saved to .cache/metadata.json`);

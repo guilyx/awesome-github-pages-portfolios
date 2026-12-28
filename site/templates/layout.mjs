@@ -10,10 +10,12 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==
  * @param {object} ctx  build context (project, assets, base, …)
  * @param {{ title: string, description: string, path: string, body: unknown, page: string }} page
  */
-export function layout(ctx, { title, description, path, body, page }) {
+export function layout(ctx, { title, description, path, body, page, image, imageAlt }) {
   const { project, base } = ctx;
   const url = new URL(path, project.siteUrl).href;
   const fullTitle = title ? `${title} · ${project.shortTitle}` : project.shortTitle;
+  // Social preview: the page's own image (a contributor card), else the site's.
+  const ogImage = image ?? (ctx.hasOgImage ? new URL('og.png', project.siteUrl).href : null);
   const nav = [
     ['gallery', `${base}#gallery`, 'Gallery'],
     ['guide', `${base}guide/`, 'Tutorial'],
@@ -34,10 +36,12 @@ export function layout(ctx, { title, description, path, body, page }) {
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  ${ctx.hasOgImage && html`<meta property="og:image" content="${new URL('og.png', project.siteUrl).href}">
+  ${ogImage && html`<meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">`}
+  ${imageAlt && html`<meta property="og:image:alt" content="${imageAlt}">`}
+  <meta name="twitter:card" content="summary_large_image">
+  ${project.xHandle && html`<meta name="twitter:site" content="@${project.xHandle}">`}`}
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7fb">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080c">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
