@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schema/portfolio.schema.json
+name: Template Portfolio
+repo: KartikJain14/template-portfolio
+demo: https://kartikjain14.github.io/template-portfolio/
+description: "One-page portfolio template for people who don't code: edit one file and the whole site updates. Built with Astro, light and dark."
+tags: [astro, template, beginner, light, dark]
